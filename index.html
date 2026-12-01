@@ -451,7 +451,8 @@ details.panel summary { cursor: pointer; }
 .m-etape:focus-visible { outline: none; } .m-etape:focus-visible .m-pastille { outline: 3px solid var(--ink); outline-offset: 3px; }
 .m-nom { font-family: var(--f-display); font-size: 1.15rem; font-weight: 700; line-height: 1.1; background: var(--surface); padding: .15rem .6rem; border-radius: 999px; margin-top: .3rem; max-width: 100%; }
 .m-sous { font-size: .78rem; font-weight: 700; color: var(--muted); background: var(--surface); padding: 0 .5rem; border-radius: 999px; }
-.m-etape.ouvert .m-pastille { animation: m-pulse 1.8s ease-in-out infinite; }
+.m-etape.conseil .m-pastille { animation: m-pulse 1.8s ease-in-out infinite; }
+.m-fini { color: var(--good); display: inline-flex; align-items: center; gap: .35rem; } .m-fini svg { width: 1.1rem; height: 1.1rem; fill: var(--sun); }
 @keyframes m-pulse { 0%, 100% { box-shadow: 0 4px 0 var(--coast), 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 4px 0 var(--coast), 0 0 0 10px var(--accent-soft); } }
 .m-etape.ouvert .m-sous { color: var(--accent); }
 .m-etape.fait .m-pastille { border-color: var(--good); }
@@ -1492,6 +1493,10 @@ html[data-sens="ar"]::view-transition-old(vue) { animation-name: vt-sort-d; } ht
 .lg-dict { line-height: 1.9; } .lg-w { padding: 0 .15rem; border-radius: 4px; }
 .lg-w.ok { color: var(--good); } .lg-w.acc { color: #C76A12; background: color-mix(in srgb, #C76A12 12%, transparent); } .lg-w.ko { color: var(--bad); text-decoration: underline wavy; }
 .lg-ecoute { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; min-height: 3.4rem; border: 0; border-radius: 16px; background: #7B4FB5; color: #fff; font: inherit; font-size: 1.1rem; font-weight: 800; cursor: pointer; animation: lgAppel 1.6s infinite; }
+.enonce-ex { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .45rem .75rem; border-radius: 8px; margin: 0 0 .55rem; }
+.enonce-ex .lbl { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); } .enonce-ex p { margin: .15rem 0 0; font-size: .95rem; }
+.lg-texte { display: block; margin: .5rem auto 0; border: 0; background: none; color: #7B4FB5; font: inherit; font-size: .95rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: .3rem .6rem; }
+.lg-texte + .lg-flash, .lg-ecoute ~ .lg-flash { margin-top: .5rem; text-align: center; }
 .lg-ecoute.vu { animation: none; } .lg-ecoute svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .lg-ecoute svg path:first-child { fill: currentColor; }
 .lg-ecoute.parle .o1 { animation: lgOnde 1s infinite; } .lg-ecoute.parle .o2 { animation: lgOnde 1s .25s infinite; }
 @keyframes lgAppel { 0%, 100% { box-shadow: 0 0 0 0 rgba(123,79,181,.45); } 50% { box-shadow: 0 0 0 8px rgba(123,79,181,0); } }
@@ -1556,22 +1561,22 @@ const REGLAGES = {
     "tle-outils": true,     // Terminale : chapitre 0
     "3e-centrales": true,   // Les centrales électriques
     "3e-puissance": true,   // La puissance électrique
-    "3e-chimie": false,     // L'énergie chimique et ses conversions
-    "3e-elements": false,   // Les éléments chimiques de l'Univers (thème matière ; rappel, cours, entraînement ; à relire)
-    "3e-ions": false,       // Les ions, des particules chargées (thème matière ; rappel, cours, entraînement ; relu et validé le 15/11, fermé à la demande de l enseignant)
-    "3e-acides": false,     // Acides, bases et transformations chimiques (thème matière ; rappel, cours, entraînement ; à relire)
-    "3e-mouvement": false,  // L'énergie au cours d'un mouvement (thème énergie ; rappel, cours, entraînement ; à relire)
-    "3e-gravitation": false, // Gravitation et évolution de l'Univers (thème mouvement ; rappel, cours, entraînement ; à relire ; TP à venir)
-    "3e-poids": false,      // Poids et masse (thème mouvement ; rappel, cours, entraînement ; à relire ; TP à venir)
-    "3e-sonores": false,    // Les signaux sonores : fréquence et utilisation (thème signaux ; rappel, cours, entraînement ; à relire ; TP à venir)
-    "3e-lumiere": false,    // La lumière pour communiquer et s'informer (thème signaux ; rappel, cours, entraînement ; à relire ; TP à venir)
-    "4e-intensite": false,  // 4ème : l'intensité du courant électrique (cours + TP)
+    "3e-chimie": true,      // L'énergie chimique et ses conversions
+    "3e-elements": true,    // Les éléments chimiques de l'Univers (thème matière ; rappel, cours, entraînement ; à relire)
+    "3e-ions": true,        // Les ions, des particules chargées (thème matière ; rappel, cours, entraînement ; relu et validé le 15/11, fermé à la demande de l enseignant)
+    "3e-acides": true,      // Acides, bases et transformations chimiques (thème matière ; rappel, cours, entraînement ; à relire)
+    "3e-mouvement": true,   // L'énergie au cours d'un mouvement (thème énergie ; rappel, cours, entraînement ; à relire)
+    "3e-gravitation": true,  // Gravitation et évolution de l'Univers (thème mouvement ; rappel, cours, entraînement ; à relire ; TP à venir)
+    "3e-poids": true,       // Poids et masse (thème mouvement ; rappel, cours, entraînement ; à relire ; TP à venir)
+    "3e-sonores": true,     // Les signaux sonores : fréquence et utilisation (thème signaux ; rappel, cours, entraînement ; à relire ; TP à venir)
+    "3e-lumiere": true,     // La lumière pour communiquer et s'informer (thème signaux ; rappel, cours, entraînement ; à relire ; TP à venir)
+    "4e-intensite": true,   // 4ème : l'intensité du courant électrique (cours + TP)
     "4e-tension": true,     // 4ème : la tension électrique (cours + TP)
-    "4e-ohm": false,        // 4ème : la résistance et la loi d'Ohm (cours + TP)
+    "4e-ohm": true,         // 4ème : la résistance et la loi d'Ohm (cours + TP)
     "4e-masse": true,       // 4ème : la masse volumique (rappel, cours, TP « l'or des fous et le liquide mystère », entraînement)
-    "4e-vitesse": false,    // 4ème : la vitesse et ses variations (rappel, cours, TP « le labo du mouvement », entraînement) — 23/11
-    "4e-forces": false,     // 4ème : interactions et forces (rappel, cours, TP « le labo des forces », entraînement) — 23/11
-    "4e-etats": false,      // 4ème : corps purs, mélanges et changements d'état (rappel, cours, TP « le labo des changements d'état », entraînement) — 24/11
+    "4e-vitesse": true,     // 4ème : la vitesse et ses variations (rappel, cours, TP « le labo du mouvement », entraînement) — 23/11
+    "4e-forces": true,      // 4ème : interactions et forces (rappel, cours, TP « le labo des forces », entraînement) — 23/11
+    "4e-etats": true,       // 4ème : corps purs, mélanges et changements d'état (rappel, cours, TP « le labo des changements d'état », entraînement) — 24/11
     "2nde-spectre": true,   // 2nde : le spectre de la lumière (rappel, cours, TP « Le laboratoire des lumières », entraînement)
     "2nde-melanges": true, // 2nde : corps purs et mélanges (ouvert et publié le 13/11)
     "2nde-solutions": true, // 2nde : les solutions aqueuses (ouvert et publié le 13/11)
@@ -2382,11 +2387,14 @@ const MELSOL = (() => {
   const COMBOS = [["E102", "E131"], ["E110"], ["E124"], ["E102", "E124"], ["E110", "E131"], ["E131"], ["E102"], ["E124", "E131"]];
   const nomsC = (l) => l.map((c) => COLO[c].nom).join(" et ");
   function genCCM() {
-    const prod = alea([["S", "le sirop de menthe"], ["B", "le bonbon"], ["J", "la boisson du carnaval"], ["G", "le glaçage du gâteau"]]);
-    const cible = alea(COMBOS), refs = ["E102", "E110", "E124", "E131"];
+    // 28/11 : chaque produit reçoit des colorants cohérents avec sa couleur (retour d'une collègue : « du sirop de menthe avec du rouge » était étrange).
+    // Sirop de menthe = vert = jaune + bleu ; grenadine = rouge ; sirop de citron = jaune ; bonbons, boisson et glaçage : toutes les couleurs.
+    const prod = alea([["S", "le sirop de menthe", "vert", [["E102", "E131"]]], ["R", "le sirop de grenadine", "rouge", [["E124"], ["E110", "E124"]]], ["C", "le sirop de citron", "jaune", [["E102"], ["E102", "E110"]]],
+      ["B", "le bonbon", "", COMBOS], ["J", "la boisson du carnaval", "", COMBOS], ["G", "le glaçage du gâteau", "", COMBOS]]);
+    const cible = alea(prod[3]), refs = ["E102", "E110", "E124", "E131"];
     const autres = melg(COMBOS.filter((x) => x.join() !== cible.join())).slice(0, 3);
     const figure = figCCM([{ lab: prod[0], taches: cible }].concat(refs.map((r) => ({ lab: r, taches: [r] }))), 1)
-      + `<span class="leg">${prod[0]} : dépôt de ${prod[1]} ; E102, E110, E124, E131 : colorants alimentaires purs.</span>`;
+      + `<span class="leg">${prod[0]} : dépôt de ${prod[1]}${prod[2] ? " (de couleur " + prod[2] + ")" : ""} ; E102, E110, E124, E131 : colorants alimentaires purs.</span>`;
     return { question: `Quels colorants contient ${prod[1]} ?`, reponses: [nomsC(cible)].concat(autres.map(nomsC)), bonne: 0, figure,
       explication: `${prod[0]} donne ${cible.length > 1 ? cible.length + " taches" : "une seule tache"}, à la même hauteur que ${cible.join(" et ")}${cible.length > 1 ? " : c'est un mélange de ces colorants" : ""}. Deux taches à la même hauteur = la même espèce chimique.` };
   }
@@ -6421,6 +6429,40 @@ const C = CRISTAL;
 // masse volumique, tests chimiques, CCM) ; composition massique d'un mélange, composition volumique de l'air.
 // Figures, générateurs et simulations : module MELSOL (en haut de ce fichier). TP : plus tard (plan validé le 10/11/2026).
 // ==================================================================
+// 28/11/2026 (retours d'une collègue) : prévoir l'état physique d'une espèce, figures du cours, superposition de liquides, densité en « pour aller plus loin ».
+const ETAT2 = (() => {
+  const fr = (n) => String(n).replace(".", ",").replace("-", "−");
+  const ESP = [["L'eau", 0, 100], ["L'éthanol", -114, 78], ["Le cyclohexane", 6.5, 81], ["L'acétone", -95, 56], ["Le glycérol", 18, 290], ["L'acide stéarique", 69, 361]];
+  const LIEUX = [[-40, "dans un congélateur de laboratoire, à −40 °C"], [-18, "dans un congélateur, à −18 °C"], [2, "dans de l'eau glacée, à 2 °C"], [22, "un matin frais à Saül, à 22 °C"],
+    [30, "dans la classe, à Cayenne, à 30 °C"], [45, "dans un bain-marie à 45 °C"], [65, "dans un bain-marie à 65 °C"], [90, "dans un bain-marie à 90 °C"], [150, "dans une étuve, à 150 °C"]];
+  const ETATS = ["à l'état solide", "à l'état liquide", "à l'état gazeux", "en train de changer d'état"];
+  function gen() {
+    let e, l;
+    do { e = ESP[Math.floor(Math.random() * ESP.length)]; l = LIEUX[Math.floor(Math.random() * LIEUX.length)]; } while (Math.abs(l[0] - e[1]) < 3 || Math.abs(l[0] - e[2]) < 3);
+    const [nom, tf, te] = e, t = l[0], k = t < tf ? 0 : t < te ? 1 : 2;
+    const pourquoi = k === 0 ? `${fr(t)} °C < ${fr(tf)} °C (température de fusion) : l'espèce est solide.` : k === 1 ? `${fr(tf)} °C < ${fr(t)} °C < ${fr(te)} °C : entre la fusion et l'ébullition, l'espèce est liquide.` : `${fr(t)} °C > ${fr(te)} °C (température d'ébullition) : l'espèce est gazeuse.`;
+    const autres = [0, 1, 2, 3].filter((x) => x !== k);
+    return { question: `${nom} fond à ${fr(tf)} °C et bout à ${fr(te)} °C. On place cette espèce ${l[1]}. Dans quel état physique est-elle ?`, reponses: [ETATS[k]].concat(autres.map((x) => ETATS[x])), bonne: 0, explication: pourquoi };
+  }
+  const T = (x, y, txt, o) => `<text x="${x}" y="${y}" font-size="${(o && o.fs) || 10}" fill="${(o && o.c) || "#FFF"}"${o && o.a ? ` text-anchor="${o.a}"` : ""}${o && o.b ? ' font-weight="700"' : ""}>${txt}</text>`;
+  // Figure : les trois états de l'eau selon la température
+  const figEtats = `<figure class="fig-cours"><svg viewBox="0 0 320 118" role="img" aria-label="Axe des températures pour l'eau : solide en dessous de 0 °C, liquide entre 0 °C et 100 °C, gaz au-dessus de 100 °C." style="width:100%;max-width:440px;height:auto">
+    <rect width="320" height="118" rx="10" fill="#0E1726"/>${T(160, 18, "L'eau selon la température", { a: "middle", b: 1, fs: 11 })}
+    <rect x="18" y="44" width="96" height="24" rx="5" fill="#8EC5F0"/><rect x="114" y="44" width="100" height="24" fill="#2E7FD0"/><rect x="214" y="44" width="88" height="24" rx="5" fill="#F0A85A"/>
+    ${T(66, 60, "SOLIDE", { a: "middle", b: 1, c: "#0E1726" })}${T(164, 60, "LIQUIDE", { a: "middle", b: 1 })}${T(258, 60, "GAZ", { a: "middle", b: 1, c: "#0E1726" })}
+    <path d="M18 34H296" stroke="#BFE0F5" stroke-width="1.4"/><path d="M296 30l7 4-7 4z" fill="#BFE0F5"/>${T(300, 28, "θ (°C)", { a: "end", fs: 9, c: "#BFE0F5" })}
+    <path d="M114 40v34M214 40v34" stroke="#FFF" stroke-width="2"/>${T(114, 88, "0 °C", { a: "middle", b: 1 })}${T(114, 102, "fusion", { a: "middle", fs: 9, c: "#BFE0F5" })}${T(214, 88, "100 °C", { a: "middle", b: 1 })}${T(214, 102, "ébullition", { a: "middle", fs: 9, c: "#BFE0F5" })}
+    </svg><figcaption>On compare la température θ aux températures de fusion et d'ébullition de l'espèce.</figcaption></figure>`;
+  // Figure : liquides non miscibles superposés dans une éprouvette
+  const figCouches = `<figure class="fig-cours"><svg viewBox="0 0 344 190" role="img" aria-label="Éprouvette contenant trois liquides non miscibles : huile en haut, eau au milieu, dichlorométhane en bas." style="width:100%;max-width:400px;height:auto">
+    <rect width="344" height="190" rx="10" fill="#0E1726"/>
+    <rect x="98" y="104" width="40" height="56" fill="#D9E2EA" opacity=".85"/><rect x="98" y="66" width="40" height="38" fill="#4D9BE6" opacity=".85"/><rect x="98" y="34" width="40" height="32" fill="#F2C94C" opacity=".9"/>
+    <path d="M96 14V160a6 6 0 0 0 6 6h32a6 6 0 0 0 6-6V14" fill="none" stroke="#BFE0F5" stroke-width="2"/><rect x="84" y="166" width="68" height="8" rx="3" fill="#BFE0F5"/>
+    ${[[50, "Huile : ρ = 0,92 g/mL"], [85, "Eau : ρ = 1,00 g/mL"], [130, "Dichlorométhane : ρ = 1,33 g/mL"]].map(([y, t]) => `<path d="M142 ${y}H160" stroke="#FFF" stroke-width="1"/>${T(164, y + 3.5, t, { fs: 10 })}`).join("")}
+    ${T(20, 40, "le moins", { fs: 9, c: "#BFE0F5" })}${T(20, 51, "dense", { fs: 9, c: "#BFE0F5" })}${T(20, 140, "le plus", { fs: 9, c: "#BFE0F5" })}${T(20, 151, "dense", { fs: 9, c: "#BFE0F5" })}<path d="M42 62V122" stroke="#BFE0F5" stroke-width="1.4"/><path d="M38 120l4 7 4-7z" fill="#BFE0F5"/>
+    </svg><figcaption>Des liquides non miscibles se rangent du plus dense (en bas) au moins dense (en haut).</figcaption></figure>`;
+  return { gen, figEtats, figCouches };
+})();
 (CONTENU.chapitres["2nde"] = CONTENU.chapitres["2nde"] || []).push(
 {
   id: "melanges", theme: "matiere",
@@ -6506,6 +6548,13 @@ const C = CRISTAL;
       { t: "tableau", compact: true, entetes: ["Espèce", "θ fusion", "θ ébullition", "ρ (g/mL)"], lignes: [
         ["Eau", "0 °C", "100 °C", "1,00"], ["Éthanol", "−114 °C", "78 °C", "0,79"], ["Cyclohexane", "6,5 °C", "81 °C", "0,78"], ["Acétone", "−95 °C", "56 °C", "0,79"], ["Glycérol", "18 °C", "290 °C", "1,26"], ["Acide stéarique", "69 °C", "—", "0,94"]
       ] },
+      { t: "methode", titre: "Méthode : prévoir l'état physique d'une espèce", items: [
+        "On compare la température θ aux températures de fusion (θ<sub>fus</sub>) et d'ébullition (θ<sub>éb</sub>) de l'espèce.",
+        "θ < θ<sub>fus</sub> : l'espèce est <strong>solide</strong> ; θ<sub>fus</sub> < θ < θ<sub>éb</sub> : elle est <strong>liquide</strong> ; θ > θ<sub>éb</sub> : elle est <strong>gazeuse</strong>.",
+        "Exemple : à 30 °C, l'acétone (θ<sub>fus</sub> = −95 °C, θ<sub>éb</sub> = 56 °C) est liquide, car −95 °C < 30 °C < 56 °C."
+      ] },
+      { t: "p", texte: ETAT2.figEtats },
+      { t: "exemple", type: "qcm", competence: 2, get variantes() { return Array.from({ length: 4 }, () => ETAT2.gen()); } },
       { t: "p", rel: true, texte: "<strong>Le palier.</strong> Pendant le changement d'état d'un <strong>corps pur</strong>, la température <strong>reste constante</strong> : la courbe montre un <strong>palier</strong>. Pour un <strong>mélange</strong>, la température continue de varier : <strong>pas de palier</strong> net. C'est un moyen de savoir si un échantillon est pur." },
       { t: "anim", monter: (el) => MELSOL.animPalier(el) },
       { t: "exemple", type: "qcm", competence: 3, variantes: [
@@ -6513,12 +6562,18 @@ const C = CRISTAL;
         { question: "Pendant la solidification d'eau salée, la température passe de −2 °C à −8 °C. L'eau salée est…", reponses: ["un mélange : pas de palier", "un corps pur : il y a un palier", "de l'eau distillée", "un gaz"], bonne: 0, explication: "La température continue de baisser pendant la solidification : pas de palier, c'est un mélange." },
         { question: "Pourquoi un palier de température indique-t-il un corps pur ?", reponses: ["Un corps pur change d'état à température constante", "Un mélange change d'état à température constante", "La température d'un corps pur ne varie jamais", "Le thermomètre est bloqué"], bonne: 0, explication: "Pendant tout le changement d'état d'un corps pur, la température reste fixe." }
       ] },
-      { t: "p", rel: true, texte: "<strong>Masse volumique.</strong> Valeur à connaître : <strong>ρ(eau) = 1,00 g/mL = 1,00 kg/L</strong>. Un corps de masse volumique plus petite flotte sur l'eau (huile 0,92 g/mL, éthanol 0,79 g/mL) ; un corps plus dense coule (glycérol 1,26 g/mL). L'eau de mer (1,03 g/mL), un mélange, est un peu plus dense que l'eau pure. L'air est environ 1 000 fois moins dense que l'eau : ρ(air) ≈ 1,2 g/L." },
+      { t: "p", rel: true, texte: "<strong>Masse volumique.</strong> Valeur à connaître : <strong>ρ(eau) = 1,00 g/mL = 1,00 kg/L</strong>. Un liquide <strong>non miscible</strong> à l'eau et de masse volumique plus petite flotte sur l'eau (huile 0,92 g/mL, cyclohexane 0,78 g/mL) ; s'il est plus dense, il coule (dichlorométhane 1,33 g/mL). Attention : l'éthanol (0,79 g/mL) et le glycérol (1,26 g/mL) sont miscibles à l'eau, ils s'y mélangent au lieu de former une couche. L'eau de mer (1,03 g/mL), un mélange, est un peu plus dense que l'eau pure. L'air est environ 1 000 fois moins dense que l'eau : ρ(air) ≈ 1,2 g/L." },
+      { t: "p", texte: ETAT2.figCouches },
       { t: "exemple", type: "calcul", competence: 4, contextes: [{ gen: () => MELSOL.genRho() }] },
       { t: "exemple", type: "qcm", competence: 4, variantes: [
         { question: "Quelle est la masse volumique de l'eau liquide ?", reponses: ["1,00 g/mL", "1,00 g/L", "0,79 g/mL", "10 g/mL"], bonne: 0, explication: "ρ(eau) = 1,00 g/mL = 1,00 kg/L = 1 000 g/L." },
         { question: "Le cyclohexane (ρ = 0,78 g/mL) versé dans l'eau…", reponses: ["reste au-dessus de l'eau", "coule au fond", "se mélange forcément à l'eau", "s'évapore aussitôt"], bonne: 0, explication: "0,78 < 1,00 : le cyclohexane, non miscible à l'eau, reste au-dessus." },
         { question: "Comparée à l'eau, la masse volumique de l'air est…", reponses: ["environ 1 000 fois plus petite", "environ la même", "10 fois plus grande", "nulle"], bonne: 0, explication: "ρ(air) ≈ 1,2 g/L contre 1 000 g/L pour l'eau." }
+      ] },
+      { t: "methode", titre: "Pour aller plus loin (facultatif) : la densité", items: [
+        "La <strong>densité</strong> d d'un liquide ou d'un solide compare sa masse volumique à celle de l'eau : d = {{ρ|ρ(eau)}}, avec ρ et ρ(eau) dans la même unité.",
+        "La densité <strong>n'a pas d'unité</strong>. Exemple : pour l'huile, d = {{0,92|1,00}} = 0,92.",
+        "Un liquide non miscible à l'eau de densité inférieure à 1 flotte sur l'eau ; de densité supérieure à 1, il coule."
       ] },
       { t: "exemple", type: "qcm", competence: 2, get variantes() { return Array.from({ length: 4 }, () => MELSOL.genQuiSuisJe()); } },
 
@@ -6590,7 +6645,7 @@ const C = CRISTAL;
     finTP: "TP terminé : l'entraînement est débloqué !",
     enClasse: {
       objectif: "Mesurer une température de changement d'état, déterminer la masse volumique d'un échantillon, réaliser une chromatographie sur couche mince et mettre en œuvre des tests chimiques, pour identifier une espèce chimique et, le cas échéant, qualifier l'échantillon de mélange.",
-      materiel: ["Des tubes à essai d'acide stéarique (A) et d'un mélange (B), un bain-marie, une pince en bois, un bécher d'eau froide, un thermomètre électronique (ou une interface d'acquisition)", "Une pipette jaugée de 10 mL et propipette, une balance (0,01 g), un bécher de pesée, de l'éthanol et du cyclohexane (flacons L1 et L2), un bain d'eau et de glace", "Des tubes de dihydrogène, de dioxygène et de dioxyde de carbone (bouchés), des allumettes, une bûchette, de l'eau de chaux, du sulfate de cuivre anhydre", "Une plaque de CCM, un crayon à papier, des capillaires, une cuve avec couvercle, un éluant (eau salée), du sirop et des colorants E102, E124, E131"],
+      materiel: ["Des tubes à essai d'acide stéarique (A) et d'un mélange (B), un bain-marie, une pince en bois, un bécher d'eau froide, un thermomètre électronique (ou une interface d'acquisition)", "Deux éprouvettes graduées de 25 mL, une balance (0,01 g), un bécher de pesée, de l'éthanol et du cyclohexane (flacons L1 et L2), un bain d'eau et de glace", "Des tubes de dihydrogène, de dioxygène et de dioxyde de carbone (bouchés), des allumettes, une bûchette, de l'eau de chaux, du sulfate de cuivre anhydre", "Une plaque de CCM, un crayon à papier, des capillaires, une cuve avec couvercle, un éluant (eau salée), du sirop et des colorants E102, E124, E131"],
       securite: ["Lunettes de protection pour tous les tests avec une flamme, et cheveux attachés.", "Saisir les tubes chauds avec une pince en bois.", "Le cyclohexane et l'éthanol sont inflammables : aucune flamme à côté des flacons ; travailler sous hotte ou dans une pièce aérée.", "Le sulfate de cuivre anhydre est nocif : gants, et ne pas le toucher avec les doigts.", "Récupérer les solvants dans les bidons prévus, jamais à l'évier."]
     },
     objectifs: [
@@ -6615,9 +6670,9 @@ const C = CRISTAL;
         but: "Deux flacons de liquides incolores ont perdu leur étiquette : éthanol ou cyclohexane ? Mesurer leur masse volumique… puis trouver un autre moyen de les distinguer.",
         taches: [
           { id: "protocole", texte: "Remettre dans l'ordre le protocole de mesure de la masse volumique." },
-          { id: "masse1", texte: "Peser 10,0 mL de L1 : un peu de L1 dans son bécher de prélèvement, TARE, prélèvement à la pipette jaugée, versement dans le bécher de pesée, NOTER." },
+          { id: "masse1", texte: "Peser 10 mL de L1 : TARE, 10 mL mesurés à l'éprouvette graduée (prendre le flacon L1, puis toucher son éprouvette), versement dans le bécher de pesée, NOTER." },
           { id: "vider", texte: "Vider le bécher de pesée dans le verre à pied (le prendre, puis toucher le verre), puis le reposer sur la balance." },
-          { id: "masse2", texte: "Refaire la tare, puis peser 10,0 mL de L2 de la même façon." },
+          { id: "masse2", texte: "Refaire la tare, puis peser 10 mL de L2 de la même façon, avec l'éprouvette L2." },
           { id: "froid", texte: "Verser un peu de L1 dans le tube 1 et de L2 dans le tube 2, puis plonger les deux tubes dans l'eau glacée." }
         ],
         questions: [
@@ -6705,7 +6760,11 @@ const C = CRISTAL;
       { source: "Une eau gazeuse qui pétille", oui: false, pourquoi: "On voit les bulles de gaz dans le liquide." },
       { source: "Du vinaigre blanc", oui: true, pourquoi: "Une seule phase : homogène." },
       { source: "Du jus de maracudja non filtré", oui: false, pourquoi: "La pulpe et les grains se voient." },
-      { source: "De l'eau salée limpide", oui: true, pourquoi: "Le sel dissous est invisible." }
+      { source: "De l'eau salée limpide", oui: true, pourquoi: "Le sel dissous est invisible." },
+      { source: "Du sirop de menthe dilué dans l'eau", oui: true, pourquoi: "Le sirop se mélange à l'eau : une seule phase verte." },
+      { source: "De l'eau et du cyclohexane agités, puis laissés au repos", oui: false, pourquoi: "Non miscibles : deux couches se forment." },
+      { source: "De l'eau de chaux troublée par le dioxyde de carbone", oui: false, pourquoi: "Le trouble est formé de fines particules solides : le mélange est hétérogène." },
+      { source: "De l'alcool ménager (éthanol et eau)", oui: true, pourquoi: "L'éthanol et l'eau sont miscibles : une seule phase." }
     ] },
     { id: "vf", type: "vraifaux", titre: "Vrai ou faux ?", desc: "8 affirmations à juger", n: 8, items: [
       { affirmation: "Une eau « pure » vendue en bouteille est un corps pur.", vrai: false, explication: "Elle contient des sels minéraux : c'est un mélange." },
@@ -6719,25 +6778,46 @@ const C = CRISTAL;
       { affirmation: "On trace la ligne de dépôt d'une CCM au stylo-feutre.", vrai: false, explication: "Au crayon à papier : l'encre du feutre migrerait avec l'éluant." },
       { affirmation: "Deux liquides de même masse volumique sont forcément la même espèce.", vrai: false, explication: "L'éthanol et l'acétone ont presque la même masse volumique (0,79 g/mL) : il faut une 2e mesure." },
       { affirmation: "L'air n'a pas de masse.", vrai: false, explication: "1 L d'air a une masse d'environ 1,2 g." },
-      { affirmation: "Le pourcentage en masse se calcule avec {{m(espèce)|m(totale)}} × 100.", vrai: true, explication: "C'est la formule de la composition en masse." }
+      { affirmation: "Le pourcentage en masse se calcule avec {{m(espèce)|m(totale)}} × 100.", vrai: true, explication: "C'est la formule de la composition en masse." },
+      { affirmation: "L'éthanol versé dans l'eau forme une couche au-dessus de l'eau.", vrai: false, explication: "L'éthanol est miscible à l'eau : les deux liquides se mélangent." },
+      { affirmation: "À 30 °C, le cyclohexane (fusion à 6,5 °C, ébullition à 81 °C) est liquide.", vrai: true, explication: "6,5 °C < 30 °C < 81 °C : il est liquide." },
+      { affirmation: "Un liquide non miscible à l'eau et plus dense qu'elle forme la couche du bas.", vrai: true, explication: "Les liquides se rangent du plus dense (en bas) au moins dense (en haut)." },
+      { affirmation: "À 20 °C, le glycérol (fusion à 18 °C) est solide.", vrai: false, explication: "20 °C > 18 °C : il a fondu, il est liquide (il ne bout qu'à 290 °C)." }
     ] },
     { id: "palier", type: "qcm", titre: "Lis le palier", desc: "5 courbes de refroidissement à interpréter", n: 5,
       get questions() { return Array.from({ length: 6 }, () => MELSOL.genPalier()); } },
     { id: "quisuisje", type: "qcm", titre: "Qui suis-je ?", desc: "Identifier 5 liquides grâce à leurs mesures", n: 5,
       get questions() { return Array.from({ length: 6 }, () => MELSOL.genQuiSuisJe()); } },
+    { id: "etat", type: "qcm", titre: "Solide, liquide ou gaz ?", desc: "Prévoir l'état physique de 5 espèces", n: 5,
+      get questions() { return Array.from({ length: 10 }, () => ETAT2.gen()); } },
+    { id: "couches", type: "qcm", titre: "Qui flotte, qui coule ?", desc: "4 questions sur les liquides superposés", n: 4, questions: [
+      { question: "On verse de l'huile (ρ = 0,92 g/mL) dans de l'eau (ρ = 1,00 g/mL). Les deux liquides ne sont pas miscibles. Où se place l'huile ?", reponses: ["Au-dessus de l'eau", "Au fond", "Elle se mélange à l'eau", "Au milieu de l'eau"], bonne: 0, explication: "0,92 g/mL < 1,00 g/mL : l'huile, moins dense, flotte sur l'eau." },
+      { question: "Le dichlorométhane (ρ = 1,33 g/mL) n'est pas miscible à l'eau. Versé dans l'eau, il…", reponses: ["forme une couche au fond", "flotte sur l'eau", "se mélange à l'eau", "reste au milieu"], bonne: 0, explication: "1,33 g/mL > 1,00 g/mL : plus dense que l'eau, il forme la couche du bas." },
+      { question: "Dans une éprouvette, on verse de l'eau, de l'huile (0,92 g/mL) et du dichlorométhane (1,33 g/mL), non miscibles à l'eau. De bas en haut, on observe…", reponses: ["dichlorométhane, eau, huile", "huile, eau, dichlorométhane", "eau, huile, dichlorométhane", "eau, dichlorométhane, huile"], bonne: 0, explication: "Les liquides se rangent du plus dense (en bas) au moins dense (en haut) : 1,33 > 1,00 > 0,92." },
+      { question: "Pourquoi l'éthanol (ρ = 0,79 g/mL) ne forme-t-il pas de couche au-dessus de l'eau ?", reponses: ["Il est miscible à l'eau : les deux liquides se mélangent", "Il est plus dense que l'eau", "Il s'évapore aussitôt", "Il est solide à 20 °C"], bonne: 0, explication: "Une couche ne se forme que si les liquides ne sont pas miscibles. L'éthanol se mélange à l'eau." },
+      { question: "On agite de l'eau et du cyclohexane (ρ = 0,78 g/mL) dans une ampoule à décanter, puis on laisse reposer. La phase du haut est…", reponses: ["le cyclohexane", "l'eau", "un mélange des deux", "il n'y a qu'une seule phase"], bonne: 0, explication: "Non miscibles : deux phases. Le cyclohexane, moins dense (0,78 < 1,00), est en haut." },
+      { question: "Un liquide inconnu, non miscible à l'eau, forme la couche du bas. Sa masse volumique est…", reponses: ["supérieure à 1,00 g/mL", "inférieure à 1,00 g/mL", "égale à 1,00 g/mL", "impossible à comparer"], bonne: 0, explication: "Le liquide du bas est le plus dense : ρ > ρ(eau) = 1,00 g/mL." },
+      { question: "Un glaçon (ρ = 0,92 g/mL) est mis dans un verre d'eau. Il…", reponses: ["flotte", "coule", "reste au milieu du verre", "se mélange aussitôt à l'eau"], bonne: 0, explication: "0,92 g/mL < 1,00 g/mL : la glace est moins dense que l'eau liquide, elle flotte." },
+      { question: "Une goutte d'huile (ρ = 0,92 g/mL) tombe dans de l'eau de mer (ρ = 1,03 g/mL). Elle…", reponses: ["remonte et flotte", "coule au fond", "se dissout dans l'eau de mer", "reste au milieu"], bonne: 0, explication: "0,92 < 1,03 : l'huile, non miscible et moins dense, flotte." },
+      { question: "Pour aller plus loin : la densité est d = {{ρ|ρ(eau)}}. Un liquide non miscible à l'eau a une densité d = 1,50. Il…", reponses: ["coule : il forme la couche du bas", "flotte : il forme la couche du haut", "se mélange à l'eau", "flotte, car d est plus grand que 1"], bonne: 0, explication: "d > 1 : il est plus dense que l'eau, il coule." },
+      { question: "Pour aller plus loin : calculer la densité de l'huile, avec ρ(huile) = 0,92 g/mL, ρ(eau) = 1,00 g/mL et d = {{ρ|ρ(eau)}}.", reponses: ["0,92", "0,92 g/mL", "1,09", "92"], bonne: 0, explication: "d = {{0,92|1,00}} = 0,92. Les unités se simplifient : la densité n'a pas d'unité." }
+    ] },
     { id: "ccm", type: "qcm", titre: "Lis le chromatogramme", desc: "4 CCM de colorants alimentaires", n: 4,
       get questions() { return Array.from({ length: 5 }, () => MELSOL.genCCM()); } },
     { id: "calculs", type: "calcul", titre: "Calculer", desc: "4 calculs : ρ, pourcentage en masse, composition de l'air", n: 4,
       rappel: "<strong>ρ = {{m|V}}</strong> · <strong>pourcentage en masse = {{m(espèce)|m(totale)}} × 100</strong> · air : 21 % de dioxygène, 78 % de diazote (en volume).",
       contextes: [{ gen: () => MELSOL.genRho() }, { gen: () => MELSOL.genPourcent() }, { gen: () => MELSOL.genAir() }] },
-    { id: "erreur", type: "qcm", titre: "Trouve l'erreur", desc: "6 copies d'élèves à corriger", n: 6, questions: [
-      { question: "Copie de Lina : « L'eau du robinet est un corps pur, car elle est transparente. » Où est l'erreur ?", reponses: ["Transparente ne veut pas dire pure : elle contient des sels minéraux, c'est un mélange homogène", "L'eau du robinet est hétérogène", "L'eau du robinet est un gaz", "Il n'y a pas d'erreur"], bonne: 0, explication: "Un mélange homogène peut être limpide et transparent." },
-      { question: "Copie de Mathis : « La température baisse de −2 °C à −8 °C pendant que l'eau salée gèle : c'est un palier, donc un corps pur. » Où est l'erreur ?", reponses: ["Un palier, c'est une température constante : ici elle baisse, c'est un mélange", "L'eau salée ne gèle jamais", "Il fallait chauffer", "Il n'y a pas d'erreur"], bonne: 0, explication: "Pas de palier : l'eau salée est un mélange." },
-      { question: "Copie d'Ambre : « ρ = 0,79 g/mL, donc ce liquide est de l'éthanol. » Que manque-t-il ?", reponses: ["Une 2e mesure : l'acétone a aussi ρ = 0,79 g/mL", "L'unité", "Le calcul de ρ", "Rien, c'est juste"], bonne: 0, explication: "Une seule mesure ne suffit pas quand deux espèces ont presque la même valeur ; la température d'ébullition (78 °C ou 56 °C) permet de trancher." },
-      { question: "Copie de Tom : « La bûchette incandescente se rallume : le gaz est du dihydrogène. » Où est l'erreur ?", reponses: ["Une bûchette qui se rallume révèle le dioxygène", "C'est du dioxyde de carbone", "Il faut de l'eau de chaux pour H₂", "Il n'y a pas d'erreur"], bonne: 0, explication: "H₂ donne une petite détonation à la flamme ; O₂ rallume la bûchette." },
-      { question: "Copie de Sarah : « 7 g de sel dans 200 g d'eau de mer : pourcentage = {{200|7}} × 100 = 2 857 %. » Où est l'erreur ?", reponses: ["Elle a inversé : {{7|200}} × 100 = 3,5 %", "Il fallait multiplier 7 par 200", "L'unité est le gramme", "Il n'y a pas d'erreur"], bonne: 0, explication: "On divise la masse de l'espèce par la masse totale. Un pourcentage ne dépasse jamais 100 %." },
-      { question: "Copie de Kylian : « Le bonbon donne deux taches en CCM : c'est un corps pur. » Où est l'erreur ?", reponses: ["Deux taches = au moins deux espèces : c'est un mélange", "Un corps pur donne toujours deux taches", "Il faut une seule tache pour un mélange", "Il n'y a pas d'erreur"], bonne: 0, explication: "Chaque tache correspond à une espèce : deux taches, c'est un mélange." },
-      { question: "Copie de Nora : « L'air contient 21 % de diazote et 78 % de dioxygène. » Où est l'erreur ?", reponses: ["C'est l'inverse : 78 % de diazote et 21 % de dioxygène", "L'air ne contient pas de diazote", "L'air contient 100 % de dioxygène", "Il n'y a pas d'erreur"], bonne: 0, explication: "Le diazote est le gaz majoritaire de l'air (4/5)." }
+    { id: "erreur", type: "qcm", titre: "Trouve l'erreur", desc: "6 copies d'élèves à corriger (énoncé rappelé)", n: 6, questions: [
+      { enonce: "L'eau du robinet est-elle un corps pur ou un mélange ? Justifier.", question: "Copie de Lina : « L'eau du robinet est un corps pur, car elle est transparente. » Où est l'erreur ?", reponses: ["Transparente ne veut pas dire pure : elle contient des sels minéraux, c'est un mélange homogène", "L'eau du robinet est hétérogène", "L'eau du robinet est un gaz", "Il n'y a pas d'erreur"], bonne: 0, explication: "Un mélange homogène peut être limpide et transparent." },
+      { enonce: "On refroidit de l'eau salée : sa température passe de −2 °C à −8 °C pendant qu'elle gèle. L'eau salée est-elle un corps pur ?", question: "Copie de Mathis : « La température baisse de −2 °C à −8 °C pendant que l'eau salée gèle : c'est un palier, donc un corps pur. » Où est l'erreur ?", reponses: ["Un palier, c'est une température constante : ici elle baisse, c'est un mélange", "L'eau salée ne gèle jamais", "Il fallait chauffer", "Il n'y a pas d'erreur"], bonne: 0, explication: "Pas de palier : l'eau salée est un mélange." },
+      { enonce: "Un liquide incolore a une masse volumique ρ = 0,79 g/mL. Peut-on l'identifier avec le tableau du cours ?", question: "Copie d'Ambre : « ρ = 0,79 g/mL, donc ce liquide est de l'éthanol. » Que manque-t-il ?", reponses: ["Une 2e mesure : l'acétone a aussi ρ = 0,79 g/mL", "L'unité", "Le calcul de ρ", "Rien, c'est juste"], bonne: 0, explication: "Une seule mesure ne suffit pas quand deux espèces ont presque la même valeur ; la température d'ébullition (78 °C ou 56 °C) permet de trancher." },
+      { enonce: "On approche une bûchette incandescente d'un tube de gaz : elle se rallume. Quel est ce gaz ?", question: "Copie de Tom : « La bûchette incandescente se rallume : le gaz est du dihydrogène. » Où est l'erreur ?", reponses: ["Une bûchette qui se rallume révèle le dioxygène", "C'est du dioxyde de carbone", "Il faut de l'eau de chaux pour H₂", "Il n'y a pas d'erreur"], bonne: 0, explication: "H₂ donne une petite détonation à la flamme ; O₂ rallume la bûchette." },
+      { enonce: "On fait évaporer 200 g d'eau de mer : il reste 7 g de sel. Calculer le pourcentage en masse de sel.", question: "Copie de Sarah : « 7 g de sel dans 200 g d'eau de mer : pourcentage = {{200|7}} × 100 = 2 857 %. » Où est l'erreur ?", reponses: ["Elle a inversé : {{7|200}} × 100 = 3,5 %", "Il fallait multiplier 7 par 200", "L'unité est le gramme", "Il n'y a pas d'erreur"], bonne: 0, explication: "On divise la masse de l'espèce par la masse totale. Un pourcentage ne dépasse jamais 100 %." },
+      { enonce: "La CCM du colorant d'un bonbon donne deux taches. Ce colorant est-il un corps pur ?", question: "Copie de Kylian : « Le bonbon donne deux taches en CCM : c'est un corps pur. » Où est l'erreur ?", reponses: ["Deux taches = au moins deux espèces : c'est un mélange", "Un corps pur donne toujours deux taches", "Il faut une seule tache pour un mélange", "Il n'y a pas d'erreur"], bonne: 0, explication: "Chaque tache correspond à une espèce : deux taches, c'est un mélange." },
+      { enonce: "Donner la composition de l'air en volume (diazote et dioxygène).", question: "Copie de Nora : « L'air contient 21 % de diazote et 78 % de dioxygène. » Où est l'erreur ?", reponses: ["C'est l'inverse : 78 % de diazote et 21 % de dioxygène", "L'air ne contient pas de diazote", "L'air contient 100 % de dioxygène", "Il n'y a pas d'erreur"], bonne: 0, explication: "Le diazote est le gaz majoritaire de l'air (4/5)." },
+      { enonce: "L'acétone fond à −95 °C et bout à 56 °C. Dans quel état est-elle dans la classe, à 30 °C ?", question: "Copie d'Inès : « 30 °C est plus grand que −95 °C, donc l'acétone est à l'état gazeux. » Où est l'erreur ?", reponses: ["Il faut aussi comparer à 56 °C : −95 °C < 30 °C < 56 °C, l'acétone est liquide", "L'acétone est solide à 30 °C", "Il fallait comparer à 100 °C", "Il n'y a pas d'erreur"], bonne: 0, explication: "Elle est gazeuse seulement au-dessus de sa température d'ébullition (56 °C). Entre −95 °C et 56 °C, elle est liquide." },
+      { enonce: "On verse de l'huile (ρ = 0,92 g/mL) et de l'eau (ρ = 1,00 g/mL) dans un verre. Quel liquide est au-dessus ?", question: "Copie d'Enzo : « L'eau est au-dessus, car 1,00 est plus grand que 0,92. » Où est l'erreur ?", reponses: ["C'est l'inverse : le liquide le moins dense, l'huile, est au-dessus", "L'huile et l'eau se mélangent", "Il faut connaître la masse des liquides", "Il n'y a pas d'erreur"], bonne: 0, explication: "Le liquide le plus dense (l'eau) va au fond ; l'huile, moins dense, flotte." },
+      { enonce: "Sur une CCM, la tache du sirop S est à la même hauteur que celle du colorant E131. Que peut-on conclure ?", question: "Copie de Maëlle : « Le sirop S est du E131 pur. » Où est l'erreur ?", reponses: ["Le sirop contient du E131, mais aussi d'autres espèces (eau, sucre…) : ce n'est pas un corps pur", "Le sirop ne contient pas de E131", "Deux taches à la même hauteur sont deux espèces différentes", "Il n'y a pas d'erreur"], bonne: 0, explication: "Même hauteur = même espèce : le sirop contient du E131. Mais un sirop est un mélange (eau, sucre, arômes…)." }
     ] },
     { id: "qcm", type: "qcm-tableur", titre: "Défi QCM", desc: "8 questions tirées au hasard", n: 8 },
     {
@@ -31888,8 +31968,13 @@ const QUESTIONS = [
     return m >= 100 ? 100 : Math.floor(m);
   }
   const barrePct = (pct, cls) => `<i class="${cls || "barre-pct"}" aria-hidden="true"><b style="width:${pct}%"></b></i>`;
-  function rubriqueOuverte(niv, ch, idx) { return modeProf() || idx <= nbEtapesFaites(niv, ch); }
-  function rubriqueValidee(niv, ch, idx) { return idx < nbEtapesFaites(niv, ch); }
+  // 28/11/2026 : toutes les rubriques sont ouvertes dès le début (retours d'une collègue et des élèves) :
+  // l'élève peut commencer par le TP, changer d'activité, cibler ses révisions. Chaque rubrique a son badge quand elle est terminée.
+  // L'ordre reste conseillé (la prochaine étape conseillée brille) ; à l'intérieur d'une rubrique, l'ordre des jeux et des objectifs est gardé.
+  function rubriqueOuverte(niv, ch, idx) { return true; }
+  function rubriqueValidee(niv, ch, idx) { const r = rubriquesDe(ch)[idx]; return !!r && rubriqueDispo(ch, r.id) && rubriqueComplete(niv, ch, r.id); }
+  // Étape conseillée : la première rubrique disponible pas encore terminée (dans l'ordre du chemin)
+  function etapeConseillee(niv, ch) { return rubriquesDe(ch).findIndex((r) => rubriqueDispo(ch, r.id) && !rubriqueComplete(niv, ch, r.id)); }
   function activiteOuverte(niv, ch, rub, i) { return modeProf() || i <= nbValidees(niv, ch, rub); }
   function activiteValidee(niv, ch, rub, i) { const a = activites(ch, rub)[i]; return i < nbValidees(niv, ch, rub) && (!a || !a.facultatif || fait(`${niv}-${ch.id}-${rub}-${a.id}`)); }
 
@@ -31972,7 +32057,7 @@ const QUESTIONS = [
   // la garde aussi un moment en cache. On compare donc la version de cette page avec le petit fichier version.json
   // publié en même temps : à l'ouverture et à chaque retour sur l'onglet (au plus une fois par minute).
   // Si une version plus récente est en ligne, un bandeau propose de mettre à jour. La progression (pseudo, points…) est conservée.
-  const VERSION_APPLI = "2026-11-26 23:48:50"; // remplacée par la date d'assemblage (assembler.py)
+  const VERSION_APPLI = "2026-12-01 11:11:08"; // remplacée par la date d'assemblage (assembler.py)
   let derniereVerif = 0;
   function verifierMaj() {
     if (!/^https?:$/.test(location.protocol) || VERSION_APPLI.indexOf("__") === 0) return; // fichier ouvert sur l'ordinateur : rien à vérifier
@@ -32355,7 +32440,7 @@ const QUESTIONS = [
   const figureDe = (q) => { const f = typeof q.figure === "function" ? q.figure() : q.figure; return f ? `<div class="fig-cours">${f}</div>` : ""; };
   function widgetQCM(el, q, onRep) {
     const ordre = melanger([0, 1, 2, 3]), bonne = ordre.indexOf(q.bonne);
-    el.innerHTML = `${figureDe(q)}<p class="qtext">${esc(q.question)}</p><div class="options">${ordre.map((k, pos) => `<button class="opt" data-pos="${pos}"><span class="l">${"ABCD"[pos]}</span><span>${esc(q.reponses[k])}</span></button>`).join("")}</div><div class="fbz"></div>`;
+    el.innerHTML = `${figureDe(q)}${q.enonce ? `<div class="enonce-ex"><span class="lbl">L'énoncé</span><p>${esc(q.enonce)}</p></div>` : ""}<p class="qtext">${esc(q.question)}</p><div class="options">${ordre.map((k, pos) => `<button class="opt" data-pos="${pos}"><span class="l">${"ABCD"[pos]}</span><span>${esc(q.reponses[k])}</span></button>`).join("")}</div><div class="fbz"></div>`;
     el.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
       const choix = +b.dataset.pos, ok = choix === bonne;
       el.querySelectorAll(".opt").forEach((x, pos) => { x.disabled = true; if (pos === bonne) x.classList.add("good"); else if (pos === choix) x.classList.add("bad"); });
@@ -33392,10 +33477,15 @@ const QUESTIONS = [
     const son = sonDe(it) || VOIX.ok;
     const cons = act.consigne || (genreDe(it) === "carte" ? "la bonne carte" : genreDe(it) === "sym" ? "le bon symbole" : "l'image qui correspond");
     el.innerHTML = `<p class="qtext" data-voix="1">${son ? "Écoute, puis touche " + cons + "." : "Lis le mot, puis touche " + cons + "."}</p>
-      ${son ? `<button type="button" class="lg-ecoute" aria-label="Écouter le mot">${ICO_VOIX}<span>Écouter le mot</span></button>` : `<p class="lg-flash">${esc(it.dit || it.nom)}</p>`}
+      ${son ? `<button type="button" class="lg-ecoute" aria-label="Écouter le mot">${ICO_VOIX}<span>Écouter le mot</span></button>
+        <button type="button" class="lg-texte" hidden>Afficher le texte</button><p class="lg-flash" hidden>${esc(it.dit || it.nom)}</p>` : `<p class="lg-flash">${esc(it.dit || it.nom)}</p>`}
       <div class="lg-grille">${choix.map((c, k) => `<button type="button" class="lg-img${c.objet ? "" : " plat"}" data-k="${k}" aria-label="Proposition ${k + 1}">${visuel(c)}<span class="lg-nom" hidden>${esc(cap(c.nom.replace(/^(une|un|les|le|la|l')\s?/i, "")))}</span></button>`).join("")}</div><div class="fbz"></div>`;
     const bE = el.querySelector(".lg-ecoute");
     if (bE) { bE.onclick = () => { bE.classList.add("vu"); if (bE.classList.contains("parle")) taire(); else jouerMot(it, bE); }; setTimeout(() => { if (el.isConnected) jouerMot(it, bE); }, 300); }
+    // 28/11 : « Afficher le texte » (retour des élèves : certains mots ne s'entendent pas sur tous les téléphones).
+    // Le bouton apparaît après la première écoute : l'exercice reste d'abord un exercice d'écoute, mais personne n'est bloqué.
+    const bT = el.querySelector(".lg-texte");
+    if (bT) { setTimeout(() => { if (el.isConnected) bT.hidden = false; }, 1800); bT.onclick = () => { bT.hidden = true; el.querySelector(".lg-flash").hidden = false; }; }
     el.querySelectorAll(".lg-img").forEach((b) => b.onclick = () => {
       const k = +b.dataset.k, ok = k === bonne; taire();
       el.querySelectorAll(".lg-img").forEach((x, j) => { x.disabled = true; x.querySelector(".lg-nom").hidden = false; if (j === bonne) x.classList.add("good"); else if (j === k) x.classList.add("bad"); });
@@ -33429,6 +33519,7 @@ const QUESTIONS = [
   function vueMenu(niv, ch) {
     const RUBRIQUES = rubriquesDe(ch), NB = RUBRIQUES.length; // 4 étapes (classique) ou 3 (parcours enquête)
     const etats = RUBRIQUES.map((r, i) => !rubriqueDispo(ch, r.id) ? "prep" : !rubriqueOuverte(niv, ch, i) ? "verrou" : rubriqueValidee(niv, ch, i) ? "fait" : "ouvert");
+    const iConseil = etapeConseillee(niv, ch); // seule l'étape conseillée brille
     const sousTitre = { verrou: "Bloqué", prep: "Bientôt", ouvert: "À faire", fait: "Terminé" };
     const pcts = RUBRIQUES.map((r) => { const f = fractionEtape(niv, ch, r.id); return f == null ? null : f >= 1 ? 100 : Math.floor(100 * f); });
     const pctCh = pctChapitre(niv, ch);
@@ -33439,12 +33530,12 @@ const QUESTIONS = [
         <span class="m-nom">${esc(r.nom)}</span><span class="m-sous">Niveau ${i + 1} · ${sous}</span>`;
       const label = `Niveau ${i + 1}, ${r.nom} : ${sous.toLowerCase()}`;
       return (e === "ouvert" || e === "fait")
-        ? `<a class="m-etape ${e}" data-i="${i}" href="#c-${niv}-${ch.id}-${r.id}" aria-label="${esc(label)}">${inner}</a>`
+        ? `<a class="m-etape ${e}${i === iConseil ? " conseil" : ""}" data-i="${i}" href="#c-${niv}-${ch.id}-${r.id}" aria-label="${esc(label)}">${inner}</a>`
         : `<button type="button" class="m-etape ${e}" data-i="${i}" aria-disabled="true" aria-label="${esc(label)}">${inner}</button>`;
     }).join("");
     const nb = etats.filter((e) => e === "fait").length;
     view.innerHTML = `<div class="head"><span class="kicker">Chapitre</span><h2>${esc(ch.titre)}</h2>
-        <p class="muted">Valide chaque niveau pour ouvrir le suivant. ${nb ? `Niveaux terminés : ${nb} sur ${NB}.` : ""}</p>
+        <p class="muted">${nb === NB ? `<b class="m-fini">${SVG.etoile} Chapitre terminé : bravo !</b>` : `Tout est ouvert : commence où tu veux. ${iConseil === 0 && nb === 0 ? "Conseil : le Rappel d'abord, c'est plus facile ensuite." : "Conseil : suis le chemin."} ${nb ? `Niveaux terminés : ${nb} sur ${NB}.` : ""}`}</p>
         <div class="level-line m-avance"><span>Avancement du chapitre</span>${barrePct(pctCh, "")}<b>${pctCh} %</b></div></div>
       <div class="monde" id="monde"><svg class="m-decor" id="m-decor" aria-hidden="true"></svg>${noeuds}</div>`;
 
@@ -33477,7 +33568,7 @@ const QUESTIONS = [
         const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
         const d = large ? `M${f(x1)} ${f(y1)} C${f(x1 + (x2 - x1) * 0.6)} ${f(y1)} ${f(x2 - (x2 - x1) * 0.6)} ${f(y2)} ${f(x2)} ${f(y2)}`
           : `M${f(x1)} ${f(y1)} C${f(x1)} ${f(y1 + 80)} ${f(x2)} ${f(y2 - 80)} ${f(x2)} ${f(y2)}`;
-        const ok = etats[i + 1] === "ouvert" || etats[i + 1] === "fait";
+        const ok = etats[i] === "fait"; // chemin coloré jusqu'aux étapes terminées
         s += `<path class="m-chemin${ok ? " ok" : ""}" d="${d}"/>`;
       }
       decor.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -35677,10 +35768,9 @@ const QUESTIONS = [
         { t: "Boucher et retourner la fiole plusieurs fois pour homogénéiser.", aide: "C'est la dernière étape de chaque dilution." }
       ],
       k2: [
-        { t: "Verser un peu de L1 dans son bécher de prélèvement.", aide: "On ne pipette jamais dans le flacon." },
         { t: "Poser le bécher de pesée sur la balance et faire la tare.", aide: "La balance doit afficher 0,00 g avant de verser." },
-        { t: "Prélever 10,0 mL de L1 à la pipette jaugée munie du pipeteur, et ajuster au trait.", aide: "Le volume doit être précis pour calculer ρ." },
-        { t: "Verser les 10,0 mL dans le bécher de pesée et noter la masse.", aide: "On relève la masse quand le liquide est dans le bécher de pesée." },
+        { t: "Mesurer 10 mL de L1 avec l'éprouvette graduée : bas du ménisque sur la graduation, les yeux à sa hauteur.", aide: "On mesure le volume avant de le verser." },
+        { t: "Verser les 10 mL dans le bécher de pesée et noter la masse.", aide: "On relève la masse quand le liquide est dans le bécher de pesée." },
         { t: "Vider le bécher de pesée dans le verre à pied, puis le reposer sur la balance.", aide: "Avant de peser le deuxième liquide, le bécher doit être vide." },
         { t: "Refaire la tare, puis recommencer avec L2.", aide: "Même méthode pour le deuxième liquide, après une nouvelle tare." },
         { t: "Calculer ρ = {{m|V}} pour chaque liquide et comparer aux valeurs de référence.", aide: "C'est l'exploitation, à la fin." }
@@ -35840,7 +35930,7 @@ const QUESTIONS = [
       if (o.id === "k1") { box.innerHTML = `<h3>Mes courbes de refroidissement</h3>${courbeK1(D)}<p class="small muted">A en vert, B en rose. Une mesure toutes les 30 s.</p>`; return; }
       if (o.id === "k2") {
         const Lr = tirages(c).liq;
-        box.innerHTML = tableau("Mes mesures", ["Liquide", "Masse de 10,0 mL", "Dans l'eau glacée"], [["L1", D.L1 != null ? d2(D.L1) + " g" : "…", D.froid ? (Lr[0] === "cyclo" ? "devient solide" : "reste liquide") : "…"], ["L2", D.L2 != null ? d2(D.L2) + " g" : "…", D.froid ? (Lr[1] === "cyclo" ? "devient solide" : "reste liquide") : "…"]]);
+        box.innerHTML = tableau("Mes mesures", ["Liquide", "Masse de 10 mL", "Dans l'eau glacée"], [["L1", D.L1 != null ? d2(D.L1) + " g" : "…", D.froid ? (Lr[0] === "cyclo" ? "devient solide" : "reste liquide") : "…"], ["L2", D.L2 != null ? d2(D.L2) + " g" : "…", D.froid ? (Lr[1] === "cyclo" ? "devient solide" : "reste liquide") : "…"]]);
         return;
       }
       if (o.id === "k3") {
@@ -35948,8 +36038,8 @@ const QUESTIONS = [
         reponses: ["C'est un mélange : sa température baisse pendant la solidification, sans palier", "C'est un corps pur, car il devient solide", "C'est de l'acide stéarique pur", "On ne peut rien dire"], bonne: 0, explication: "Pas de palier : B n'est pas un corps pur. C'est un mélange." }, onOk);
       if (q.calc === "k2-rho") {
         const k = q.liq, m = D("k2")[k] != null ? D("k2")[k] : 7.85, rho = m / 10;
-        return saisie(el, { texte: `Calcule la masse volumique du liquide ${k}.`, donnees: `Ta mesure : m = ${d2(m)} g pour V = 10,0 mL.`, unite: "g/mL", attendu: rho, tol: 0.006,
-          aide: `ρ = {{m|V}} = {{${d2(m)}|10,0}}.`, bravo: `ρ = {{${d2(m)}|10,0}} ≈ ${fr(rho, 3)} g/mL.` }, onOk);
+        return saisie(el, { texte: `Calcule la masse volumique du liquide ${k}.`, donnees: `Ta mesure : m = ${d2(m)} g pour V = 10 mL.`, unite: "g/mL", attendu: rho, tol: 0.006,
+          aide: `ρ = {{m|V}} = {{${d2(m)}|10}}.`, bravo: `ρ = {{${d2(m)}|10}} ≈ ${fr(rho, 3)} g/mL.` }, onOk);
       }
       if (q.calc === "k2-id") {
         const Lr = R.liq, solide = Lr[0] === "cyclo" ? "L1" : "L2", autre = solide === "L1" ? "L2" : "L1";
@@ -42971,8 +43061,8 @@ const QUESTIONS = [
         { id: "th", type: "thermo", x: 232, y: 16 }, { id: "st", type: "sondeT", x: 300, y: 104 }] },
       liquides: { h: 440, seconde: true, objets: [
         { id: "f1", type: "flacon", contenu: "L1", l1: "L1", l2: "liquide incolore", x: 10, y: 10 }, { id: "f2", type: "flacon", contenu: "L2", l1: "L2", l2: "liquide incolore", x: 62, y: 10 },
-        { id: "p1", type: "becher", role: "prelev", nom: "L1", pour: "L1", tw: 46, th: 46, Vmax: 80, x: 10, y: 96 }, { id: "p2", type: "becher", role: "prelev", nom: "L2", pour: "L2", tw: 46, th: 46, Vmax: 80, x: 64, y: 96 },
-        { id: "pip", type: "pipette", vol: 10, x: 132, y: 12 }, { id: "pir", type: "pipeteur", x: 160, y: 28 },
+        // 28/11 : volume mesuré à l'éprouvette graduée (la pipette jaugée n'arrive qu'au chapitre « Les solutions aqueuses »)
+        { id: "e1", type: "eprouvette", nom: "Éprouvette L1", pour: "L1", Vmax: 25, tw: 18, th: 112, x: 32, y: 100 }, { id: "e2", type: "eprouvette", nom: "Éprouvette L2", pour: "L2", Vmax: 25, tw: 18, th: 112, x: 110, y: 100 },
         { id: "bal", type: "balance", x: 204, y: 152 },
         { id: "bp", type: "becher", role: "pesee", nom: "Bécher de pesée", tw: 56, th: 54, Vmax: 150, m0: 48.36, sur: "bal" },
         { id: "ver", type: "verre", Vmax: 30, x: 140, y: 214 },
@@ -43174,7 +43264,7 @@ const QUESTIONS = [
         fiole: `la fiole jaugée de ${fx(o.Vf || 0, 1)} mL`, burette: "la burette", agitateur: "l'agitateur magnétique", potence: "la potence", capteur: kind === "cond" ? "le conductimètre" : "le pH-mètre", epi: "les gants et les lunettes" })[o.type];
       function majMain() {
         const o = S.main && O(S.main);
-        zMain.innerHTML = o ? `<span>Dans ta main : <strong>${esc(nomObjet(o))}</strong>${o.type === "pipette" && o.pret ? ` (${esc(NOMS[o.contenu])}, ${fx(o.vol, 1)} mL)` : o.type === "eprouvette" && o.V ? " (200 mL d'eau)" : ""}. Touche l'endroit où l'utiliser.</span><button class="btn btn-ghost btn-sm" data-poser>Reposer</button>`
+        zMain.innerHTML = o ? `<span>Dans ta main : <strong>${esc(nomObjet(o))}</strong>${o.type === "pipette" && o.pret ? ` (${esc(NOMS[o.contenu])}, ${fx(o.vol, 1)} mL)` : o.type === "eprouvette" && o.V ? (MID === "liquides" ? ` (10 mL de ${o.contenu})` : " (200 mL d'eau)") : ""}. Touche l'endroit où l'utiliser.</span><button class="btn btn-ghost btn-sm" data-poser>Reposer</button>`
           : `<span class="muted">Rien dans la main.</span>`;
         const b = zMain.querySelector("[data-poser]"); if (b) b.onclick = () => { S.main = null; dessinerTout(); majMain(); };
       }
@@ -44033,7 +44123,7 @@ const QUESTIONS = [
           if (!S.pesee.tare) { message("La tare n'avait pas été faite avant de verser : la masse affichée contient aussi ce qu'il y avait avant. Recommence cette mesure : TARE, puis verse.", "err"); S.pesee = null; return; }
           S.pesee.note = true;
           if (MID === "verrerie") { donnee({ obj: "d1", instr: S.pesee.instr, m: net }); message(`Noté : ${fx(net, 2)} g (${S.pesee.instr === "becher" ? "bécher" : S.pesee.instr === "eprouvette" ? "éprouvette" : "pipette jaugée"}).`, "ok"); }
-          if (MID === "liquides") { donnee({ obj: "k2", k: S.pesee.liq, m: net }); tache(S.pesee.liq === "L1" ? "masse1" : "masse2"); S.aVider = true; message(`Noté : 10,0 mL de ${S.pesee.liq} ont une masse de ${fx(net, 2)} g.${S.pesee.liq === "L1" ? " Vide maintenant le bécher de pesée dans le verre à pied (prends-le, puis touche le verre)." : ""}`, "ok"); }
+          if (MID === "liquides") { donnee({ obj: "k2", k: S.pesee.liq, m: net }); tache(S.pesee.liq === "L1" ? "masse1" : "masse2"); S.aVider = true; message(`Noté : 10 mL de ${S.pesee.liq} ont une masse de ${fx(net, 2)} g.${S.pesee.liq === "L1" ? " Vide maintenant le bécher de pesée dans le verre à pied (prends-le, puis touche le verre)." : ""}`, "ok"); }
           return;
         }
         if (act === "acq") {
@@ -44088,7 +44178,7 @@ const QUESTIONS = [
         const t = m.type, c = o.type;
         if (M.troisieme && utiliser3(m, o)) return true;
         // bécher de 50 mL et éprouvette : mesurer 10 mL au bidon, puis verser dans le bécher de pesée
-        if ((t === "becher" && m.role === "mesure") || (t === "eprouvette" && MID === "verrerie")) {
+        if ((t === "becher" && m.role === "mesure") || (t === "eprouvette" && (MID === "verrerie" || MID === "liquides"))) {
           if (c === "bidon") {
             if (m.V > 0.5) { message("Il y a déjà 10 mL dedans : verse-les dans le bécher de pesée posé sur la balance.", "err"); return true; }
             const ex = Math.max(4, o.x - m.w - 26), ey = Math.max(4, Math.min(BH - m.h - 4, o.y + o.h - m.h + 10));
@@ -44100,10 +44190,14 @@ const QUESTIONS = [
             return true;
           }
           if (c === "becher" && o.role === "pesee") {
-            if (m.V < 0.5) { message("Mesure d'abord 10 mL d'eau au bidon.", "err"); return true; }
+            const LQ = MID === "liquides", cont = LQ ? m.contenu : "eau";
+            if (m.V < 0.5) { message(LQ ? "L'éprouvette est vide : mesure d'abord 10 mL (prends le flacon, puis touche l'éprouvette)." : "Mesure d'abord 10 mL d'eau au bidon.", "err"); return true; }
+            if (LQ && o.sur !== "bal") { message("Repose d'abord le bécher de pesée sur la balance, puis fais la tare.", "err"); return true; }
+            if (LQ && S.aVider) { message("Le bécher de pesée contient encore le liquide précédent : vide-le d'abord dans le verre à pied, repose-le sur la balance et refais la tare.", "err"); return true; }
+            if (LQ && !tareFaite()) { message("Fais d'abord la tare (bouton TARE de la balance) : la balance doit afficher 0,00 g avant de verser le liquide.", "err"); return true; }
             const tare = tareFaite(), v = m.V, [tx, ty, r] = posPour(m, 105, o.x + o.w / 2, o.y - 6, o.y, true), v0 = o.V;
-            suite([vers(m, tx, ty, 0.4), tourner(m, r, 0.3), [0.9, (q) => { m.V = v * (1 - q); o.V = v0 + v * q; filet(m, o.x + o.w / 2, surface(o), COUL.eau, 2.6); }], tourner(m, 0, 0.25), retour(m, 0.35)], () => {
-              m.V = 0; o.V = v0 + v; o.mLiq += v * RHO.eau; S.pesee = { instr: t === "eprouvette" ? "eprouvette" : "becher", tare };
+            suite([vers(m, tx, ty, 0.4), tourner(m, r, 0.3), [0.9, (q) => { m.V = v * (1 - q); o.V = v0 + v * q; if (LQ) o.contenu = cont; filet(m, o.x + o.w / 2, surface(o), COUL[cont] || COUL.eau, 2.6); }], tourner(m, 0, 0.25), retour(m, 0.35)], () => {
+              m.V = 0; o.V = v0 + v; o.mLiq += v * (LQ ? rhoDe(cont) : RHO.eau); S.pesee = { instr: t === "eprouvette" ? "eprouvette" : "becher", tare, liq: LQ ? cont : undefined };
               message("Versé dans le bécher de pesée. Lis la balance, puis touche NOTER.", "info"); dessinerTout(); majMain();
             });
             return true;
@@ -44173,6 +44267,16 @@ const QUESTIONS = [
             const [tx, ty, r] = posPour(m, 105, o.x + o.w / 2, o.y - 6, o.y, true), v0 = o.V, vv = MID === "gamme" ? 70 : 35;
             suite([vers(m, tx, ty, 0.4), tourner(m, r, 0.25), [0.9, (q) => { filet(m, o.x + o.w / 2, surface(o), m.contenu === "cuivre" ? coulCuivre(50) : COUL[m.contenu], 3); o.V = v0 + (vv - v0) * q; o.contenu = m.contenu; if (m.contenu === "cuivre") o.cm = 50; }], tourner(m, 0, 0.2), retour(m, 0.35)], () => {
               S.main = null; message("Un peu de solution versée dans le bécher de prélèvement : on pipette dedans, jamais dans le flacon.", "ok"); ctx.evt("becherPrelev"); dessinerTout(); majMain();
+            });
+            return true;
+          }
+          if (MID === "liquides" && c === "eprouvette") { // remplir l'éprouvette jusqu'à la graduation 10 mL
+            if (o.pour && o.pour !== m.contenu) { message(`Cette éprouvette est réservée à ${o.pour} : verse ${m.contenu} dans la sienne.`, "err"); return true; }
+            if (o.V > 0.5) { message("Cette éprouvette contient déjà ses 10 mL : verse-les dans le bécher de pesée posé sur la balance.", "info"); return true; }
+            const [tx, ty, r] = posPour(m, 105, o.x + o.w / 2, o.y - 6, o.y, true), cible = 10 + gauss(0.12);
+            const surf = () => o.y + (o.ay || 0) + o.h - 6 - (o.V / o.Vmax) * (o.h - 12);
+            suite([vers(m, tx, ty, 0.4), tourner(m, r, 0.25), [0.9, (q) => { o.contenu = m.contenu; o.V = cible * q; filet(m, o.x + o.w / 2, surf(), COUL[m.contenu], 2.4); }], tourner(m, 0, 0.2), retour(m, 0.35)], () => {
+              S.main = null; o.V = cible; message(`10 mL de ${m.contenu} mesurés : bas du ménisque sur la graduation 10, les yeux à sa hauteur.`, "ok"); dessinerTout(); majMain();
             });
             return true;
           }
