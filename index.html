@@ -1607,6 +1607,10 @@ const REGLAGES = {
   empreinteProf: "02e2edef2ea80253e9e95a9bd5b964c930e68ba417e026d9deaba867c13fa372",
   // Ne pas mettre true dans la version en ligne : tout serait débloqué pour tout le monde.
   modeProf: false,
+  // Déménagement vers la Forge (12/2026). Laisser "" tant que la nouvelle adresse n'est pas prête.
+  // Rempli (ex. "https://pc-guyane.forge.apps.education.fr/physique-chimie/"), l'ancienne adresse (github.io)
+  // propose à chaque élève d'emporter sa progression vers la nouvelle adresse.
+  nouvelleAdresse: "",
   // Pages « À propos » et « Mentions légales » (liens discrets en bas de chaque page).
   // Remplace ce qui est entre crochets AVANT de publier.
   editeur: {
@@ -32057,7 +32061,7 @@ const QUESTIONS = [
   // la garde aussi un moment en cache. On compare donc la version de cette page avec le petit fichier version.json
   // publié en même temps : à l'ouverture et à chaque retour sur l'onglet (au plus une fois par minute).
   // Si une version plus récente est en ligne, un bandeau propose de mettre à jour. La progression (pseudo, points…) est conservée.
-  const VERSION_APPLI = "2026-12-01 11:11:08"; // remplacée par la date d'assemblage (assembler.py)
+  const VERSION_APPLI = "2026-12-03 19:30:34"; // remplacée par la date d'assemblage (assembler.py)
   let derniereVerif = 0;
   function verifierMaj() {
     if (!/^https?:$/.test(location.protocol) || VERSION_APPLI.indexOf("__") === 0) return; // fichier ouvert sur l'ordinateur : rien à vérifier
@@ -32153,12 +32157,12 @@ const QUESTIONS = [
         <h3>Éditeur et directeur de la publication</h3>
         <p>Appli éditée à titre non commercial par <strong>${e.nom}</strong>, professeur de physique-chimie.${e.contact ? ` Contact : ${lienMail(e.contact)}.` : ""}</p>
         <h3>Hébergeur</h3>
-        <p>GitHub Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 (877) 448-4820. <a href="https://github.com" rel="noopener" target="_blank">github.com</a></p>
+        ${/github\.io$/i.test(location.hostname) ? `<p>GitHub Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 (877) 448-4820. <a href="https://github.com" rel="noopener" target="_blank">github.com</a></p>` : `<p>Ministère de l'Éducation nationale, La Forge des communs numériques éducatifs (service de la plateforme apps.education.fr), 110 rue de Grenelle, 75007 Paris. <a href="https://forge.apps.education.fr" rel="noopener" target="_blank">forge.apps.education.fr</a></p>`}
         <h3>Propriété intellectuelle</h3>
         <p>Sauf mention contraire, les contenus (textes, exercices, schémas, simulations) sont créés par ${e.nom}${e.avec ? ` et ${e.avec}` : ""} et diffusés sous licence ${LICENCE}. Les éléments venant d'autres sources sont signalés avec leur origine.</p>
         <h3>Données personnelles</h3>
         <p>L'appli ne demande ni nom, ni adresse mail, ni inscription. Ton pseudo, tes points et ta progression sont enregistrés seulement dans la mémoire de ton appareil : ils ne sont jamais envoyés, ni à l'auteur, ni à personne d'autre.</p>
-        <p>L'hébergeur GitHub peut enregistrer l'adresse IP des visiteurs pour la sécurité du service (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">déclaration de confidentialité de GitHub</a>).</p>
+        ${/github\.io$/i.test(location.hostname) ? `<p>L'hébergeur GitHub peut enregistrer l'adresse IP des visiteurs pour la sécurité du service (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">déclaration de confidentialité de GitHub</a>).</p>` : `<p>L'hébergeur peut enregistrer l'adresse IP des visiteurs pour la sécurité du service.</p>`}
         <p>${e.contact ? `Pour toute question : ${lienMail(e.contact)}. ` : ""}Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr" rel="noopener" target="_blank">CNIL</a>.</p>
         <button class="btn btn-sm btn-ghost" id="btn-effacer" type="button">Effacer mes données sur cet appareil</button>
         <h3>Cookies</h3>
@@ -46816,6 +46820,7 @@ const QUESTIONS = [
   //  on peut donc les appeler depuis 05_app.js.html, qui est plus haut dans le code.)
   function donnees() {
     if (!donnees.g) {
+      recevoirDemenagement();
       const prises = { local: priseLocale };
       if (typeof priseDemo === "function") prises.demo = priseDemo;   // seulement dans la V2 de test (dossier appli_v2)
       if (typeof priseForge === "function") prises.forge = priseForge; // V2 branchée sur n8n + Grist (dossier appli_v2)
@@ -46824,6 +46829,62 @@ const QUESTIONS = [
       donnees.g.nom = nom;
     }
     return donnees.g;
+  }
+
+  // ---------- Déménagement de l'appli (GitHub → Forge, 12/2026) ----------
+  // La progression est rangée dans le navigateur, adresse par adresse : en changeant d'adresse, elle ne suit pas.
+  // L'ancienne adresse l'emporte donc DANS le lien vers la nouvelle (#demenagement=…) : rien ne passe par un serveur.
+  // Clés emportées : celles qui commencent par pc-guyane ou ti-labo (progression, réglages de confort).
+  function ancienneAdresse() {
+    return !!(typeof REGLAGES !== "undefined" && REGLAGES.nouvelleAdresse && /github\.io$/i.test(location.hostname));
+  }
+  function lienDemenagement() {
+    const paquet = {};
+    try { Object.keys(localStorage).filter((k) => /^(pc-guyane|ti-labo)/.test(k)).forEach((k) => (paquet[k] = localStorage.getItem(k))); } catch (e) {}
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(paquet))));
+    return REGLAGES.nouvelleAdresse + "#demenagement=" + encodeURIComponent(b64);
+  }
+  function recevoirDemenagement() {
+    const m = location.hash.match(/^#demenagement=(.+)$/);
+    if (!m) return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try {
+      const paquet = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      Object.keys(paquet).forEach((k) => {
+        if (!/^(pc-guyane|ti-labo)/.test(k) || typeof paquet[k] !== "string") return;
+        const ici = localStorage.getItem(k);
+        if (k === "pc-guyane-v2" && ici) {             // déjà une progression ici : on ajoute les pseudos qui manquent
+          const a = JSON.parse(ici), b = JSON.parse(paquet[k]);
+          if (a && a.profils && b && b.profils) {
+            Object.keys(b.profils).forEach((p) => { if (!a.profils[p]) a.profils[p] = b.profils[p]; });
+            if (!a.pseudo) a.pseudo = b.pseudo;
+            localStorage.setItem(k, JSON.stringify(a));
+          }
+        } else if (!ici) localStorage.setItem(k, paquet[k]);
+      });
+      donnees.demenage = "ok";
+    } catch (e) { donnees.demenage = "rate"; }
+  }
+  // Message affiché au démarrage (appelé par 99_fin.html, après rendre()).
+  function accueilDemenagement() {
+    if (donnees.demenage) {
+      toast(donnees.demenage === "ok" ? "Ta progression a bien déménagé : bienvenue à la nouvelle adresse !" : "La progression n'a pas pu être transférée.");
+      donnees.demenage = null;
+    }
+    if (!ancienneAdresse()) return;
+    const v = document.createElement("div");
+    v.id = "demenagement";
+    v.setAttribute("style", "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px");
+    v.innerHTML = `<div class="panel" style="max-width:420px;width:100%;text-align:center">
+      <h2>Ti Labo déménage 🚚</h2>
+      <p>L'appli a une nouvelle adresse, sur la Forge de l'Éducation nationale.</p>
+      <p>Touche le bouton : tu y arrives <strong>avec ton pseudo, tes points et ta progression</strong>.</p>
+      <a class="btn btn-primary" id="dem-go" href="#">Aller à la nouvelle adresse</a>
+      <p class="muted small" style="margin-top:12px">Ensuite, ajoute la nouvelle adresse à ton écran d'accueil à la place de l'ancienne.</p>
+      <button class="btn btn-sm btn-ghost" id="dem-plus-tard" type="button">Plus tard</button></div>`;
+    document.body.appendChild(v);
+    v.querySelector("#dem-go").onclick = (e) => { e.preventDefault(); location.href = lienDemenagement(); };
+    v.querySelector("#dem-plus-tard").onclick = () => v.remove();
   }
 
   // ---------- Prise « local » : exactement le fonctionnement de la V1 ----------
@@ -47421,6 +47482,7 @@ const QUESTIONS = [
   })();
 
   rendre();
+  accueilDemenagement();
 })();
 </script>
 
