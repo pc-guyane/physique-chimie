@@ -32061,7 +32061,7 @@ const QUESTIONS = [
   // la garde aussi un moment en cache. On compare donc la version de cette page avec le petit fichier version.json
   // publié en même temps : à l'ouverture et à chaque retour sur l'onglet (au plus une fois par minute).
   // Si une version plus récente est en ligne, un bandeau propose de mettre à jour. La progression (pseudo, points…) est conservée.
-  const VERSION_APPLI = "2026-12-03 19:30:34"; // remplacée par la date d'assemblage (assembler.py)
+  const VERSION_APPLI = "2026-12-04 10:06:53"; // remplacée par la date d'assemblage (assembler.py)
   let derniereVerif = 0;
   function verifierMaj() {
     if (!/^https?:$/.test(location.protocol) || VERSION_APPLI.indexOf("__") === 0) return; // fichier ouvert sur l'ordinateur : rien à vérifier
@@ -32161,7 +32161,8 @@ const QUESTIONS = [
         <h3>Propriété intellectuelle</h3>
         <p>Sauf mention contraire, les contenus (textes, exercices, schémas, simulations) sont créés par ${e.nom}${e.avec ? ` et ${e.avec}` : ""} et diffusés sous licence ${LICENCE}. Les éléments venant d'autres sources sont signalés avec leur origine.</p>
         <h3>Données personnelles</h3>
-        <p>L'appli ne demande ni nom, ni adresse mail, ni inscription. Ton pseudo, tes points et ta progression sont enregistrés seulement dans la mémoire de ton appareil : ils ne sont jamais envoyés, ni à l'auteur, ni à personne d'autre.</p>
+        ${typeof REGLAGES !== "undefined" && REGLAGES.enLigne ? `<p>Ti Labo V2 (version d'essai, 04/12/2026) : chaque élève a un identifiant choisi par son professeur (jamais de nom complet) et un mot de passe. L'appli ne demande ni nom ni adresse mail. L'identifiant, la classe, la progression, le nombre et la date des connexions sont enregistrés dans un tableau Grist de l'État (grist.numerique.gouv.fr), par l'intermédiaire du service n8n du ministère de l'Éducation nationale ; les mots de passe ne sont jamais enregistrés en clair. Seul le professeur de la classe voit ces informations.</p>`
+          : `<p>L'appli ne demande ni nom, ni adresse mail, ni inscription. Ton pseudo, tes points et ta progression sont enregistrés seulement dans la mémoire de ton appareil : ils ne sont jamais envoyés, ni à l'auteur, ni à personne d'autre.</p>`}
         ${/github\.io$/i.test(location.hostname) ? `<p>L'hébergeur GitHub peut enregistrer l'adresse IP des visiteurs pour la sécurité du service (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">déclaration de confidentialité de GitHub</a>).</p>` : `<p>L'hébergeur peut enregistrer l'adresse IP des visiteurs pour la sécurité du service.</p>`}
         <p>${e.contact ? `Pour toute question : ${lienMail(e.contact)}. ` : ""}Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr" rel="noopener" target="_blank">CNIL</a>.</p>
         <button class="btn btn-sm btn-ghost" id="btn-effacer" type="button">Effacer mes données sur cet appareil</button>
@@ -46920,9 +46921,26 @@ const QUESTIONS = [
   let audio = null, dernierGeste = 0, dernierSon = 0;
   ["pointerdown", "keydown"].forEach((ev) => document.addEventListener(ev, () => { dernierGeste = Date.now(); if (sonActif()) ctxAudio(); }, true)); // l'iPhone n'autorise le son qu'après un geste
   function ctxAudio() {
-    if (!audio) { try { const A = window.AudioContext || window.webkitAudioContext; if (A) audio = new A(); } catch (e) { audio = null; } }
-    if (audio && audio.state === "suspended") audio.resume().catch(() => {});
+    if (!audio) {
+      try { const A = window.AudioContext || window.webkitAudioContext;
+        if (A) { try { audio = new A({ latencyHint: "interactive" }); } catch (e) { audio = new A(); } garderEveille(audio); }
+      } catch (e) { audio = null; }
+    }
+    if (audio && audio.state !== "running" && audio.state !== "closed" && document.visibilityState !== "hidden") audio.resume().catch(() => {});   // « suspended » ou « interrupted » (iPhone)
     return audio;
+  }
+  // Son en retard sur l'image (04/12/2026) : entre deux sons, le navigateur met la sortie audio en veille, et chaque son
+  // devait d'abord la réveiller (0,1 à 0,5 s sur téléphone). Un souffle inaudible (−100 dB) joué en boucle la garde éveillée
+  // tant que l'appli est affichée ; tout s'arrête quand l'appli passe en arrière-plan ou quand les sons sont coupés.
+  function garderEveille(a) {
+    try {
+      const n = a.sampleRate, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (i % 2 ? 1 : -1) * 1e-5;         // pas un silence « parfait » : certains téléphones coupent la sortie sur un silence exact
+      const s = a.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(a.destination); s.start();
+    } catch (e) {}
+    document.addEventListener("visibilitychange", () => {
+      try { if (document.visibilityState === "hidden") a.suspend(); else if (sonActif()) a.resume(); } catch (e) {}
+    });
   }
   // Une note courte : fréquence (Hz), début (s), durée (s), forme d'onde, volume
   function note(a, f, t0, d, forme, vol) {
@@ -47025,7 +47043,7 @@ const QUESTIONS = [
     const b = document.createElement("button");
     b.className = "btn-son"; b.id = "btn-son"; b.type = "button"; b.innerHTML = ICO_SON;
     const maj = () => { b.classList.toggle("coupe", !sonActif()); b.setAttribute("aria-label", sonActif() ? "Couper les sons et les vibrations" : "Remettre les sons et les vibrations"); b.title = b.getAttribute("aria-label"); };
-    b.onclick = () => { confort.son = !sonActif(); sauverConfort(); maj(); toast(sonActif() ? "Sons et vibrations activés" : "Sons et vibrations coupés"); if (sonActif()) jouer("ok"); };
+    b.onclick = () => { confort.son = !sonActif(); sauverConfort(); maj(); if (audio && !sonActif()) try { audio.suspend(); } catch (e) {} toast(sonActif() ? "Sons et vibrations activés" : "Sons et vibrations coupés"); if (sonActif()) jouer("ok"); };
     maj();
     const stats = $("stats"); stats.parentNode.insertBefore(b, stats.nextSibling);
   }
